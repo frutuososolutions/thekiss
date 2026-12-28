@@ -74,9 +74,6 @@
   .native-scroll :is(.copy, .caption, #fim > div, .birthday):focus-within {
     opacity: 1 !important;
   }
-  html {
-    scroll-behavior: smooth;
-  }
   .scene img,
   .sun,
   .point:before {

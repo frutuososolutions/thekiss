@@ -1,3 +1,5 @@
+import { bindChapters, glideTo } from './navigation'
+
 const details = [
   [
     'As expressões',
@@ -48,15 +50,29 @@ export function interact(burst) {
     nav = get('nav'),
     sound = get('#sound'),
     audio = get('audio')
+  let fade
   function toggle(open) {
-    nav.hidden = !open
+    if (open === (menu.getAttribute('aria-expanded') === 'true')) return
+    fade?.cancel()
+    nav.hidden = false
+    nav.inert = !open
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nav.hidden = !open
+    } else {
+      fade = nav.animate({ opacity: open ? [0, 1] : [1, 0] }, { duration: 210, easing: 'ease-out' })
+      fade.onfinish = () => {
+        nav.hidden = !open
+      }
+    }
     menu.setAttribute('aria-expanded', open)
     get('main').inert = open
     document.body.style.overflow = open ? 'hidden' : ''
   }
-  menu.onclick = () => toggle(nav.hidden)
-  nav.onclick = () => toggle(false)
-  get('header a').onclick = () => toggle(false)
+  menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+  nav.onclick = (e) => {
+    if (e.target === nav) toggle(false)
+  }
+  bindChapters(() => toggle(false))
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !nav.hidden) {
       toggle(false)
@@ -98,7 +114,7 @@ export function interact(burst) {
     btn.onclick = (e) => {
       show(i)
       if (!e.detail) get('#resetView').focus({ preventScroll: true })
-      else if (innerWidth <= 850) gallery.scrollIntoView({ block: 'start' })
+      else if (innerWidth <= 850) glideTo(gallery)
     }
     gallery.append(btn)
     return btn

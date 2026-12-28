@@ -146,10 +146,13 @@ get('#unwrap').onclick = async () => {
     })
   }
 }
-get('#again').onclick = (e) => {
+get('#again').onclick = async (e) => {
   e.preventDefault()
+  if (book.inert) return
+  book.inert = true
+  if (!motion.matches) await play(get('#fim'), { opacity: [1, 0] }, 380, 0, 'none').finished
   if (!get('audio').paused) get('#sound').click()
-  history.replaceState(null, '', location.pathname)
+  history.replaceState(null, '', location.pathname + location.search)
   book.hidden = true
   post.hidden = false
   for (const animation of post.getAnimations({ subtree: true })) animation.cancel()
@@ -157,5 +160,6 @@ get('#again').onclick = (e) => {
   letter.inert = mail.inert = false
   mail.hidden = false
   window.scrollTo({ top: 0, behavior: 'instant' })
-  get('#envelope').focus()
+  get('#envelope').focus({ preventScroll: true })
+  if (!motion.matches) play(post, { opacity: [0, 1] }, 550, 0, 'backwards')
 }

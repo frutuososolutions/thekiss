@@ -1,3 +1,5 @@
+import { glideTo } from './navigation'
+
 export function certificate(burst, motion) {
   const get = (s) => document.querySelector(s)
   const pad = get('#signature'),
@@ -80,10 +82,9 @@ export function certificate(burst, motion) {
       issued.hidden = false
       form.hidden = true
 
-      issued.scrollIntoView({ block: 'center', behavior: 'instant' })
+      glideTo(issued, { center: true })
       links[0].focus({ preventScroll: true })
       if (!motion.matches) {
-        const rect = preview.getBoundingClientRect()
         gsap
           .timeline()
           .fromTo(
@@ -91,7 +92,10 @@ export function certificate(burst, motion) {
             { autoAlpha: 0, scale: 1.6, rotation: -24 },
             { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.65 },
           )
-          .call(() => burst(innerWidth / 2, rect.y + rect.height / 2, 95))
+          .call(() => {
+            const rect = preview.getBoundingClientRect()
+            burst(innerWidth / 2, rect.y + rect.height / 2, 95)
+          })
           .to('.medal', { opacity: 0, scale: 0.72, duration: 0.55 }, '+=.25')
           .fromTo(
             preview,
@@ -121,7 +125,7 @@ export function certificate(burst, motion) {
     form.hidden = false
     issued.hidden = true
 
-    form.scrollIntoView({ block: 'center' })
+    glideTo(form, { center: true })
   }
   share.onclick = async () => {
     try {

@@ -1,3 +1,5 @@
+import { glideTo } from './navigation'
+
 const questions = [
   [
     'Em que cidade a pintura foi exposta pela primeira vez?',
@@ -83,8 +85,7 @@ export function quiz(burst, motion) {
           next.textContent = index === questions.length - 1 ? 'Ver resultado' : 'Próxima pergunta →'
           next.hidden = false
           next.focus({ preventScroll: true })
-          if (next.getBoundingClientRect().bottom > innerHeight - 35)
-            next.scrollIntoView({ block: 'center' })
+          if (next.getBoundingClientRect().bottom > innerHeight - 35) glideTo(next, { center: true })
         }
       })
     }
@@ -102,7 +103,7 @@ export function quiz(burst, motion) {
     else index++
     render()
     title.focus({ preventScroll: true })
-    if (title.getBoundingClientRect().top < 80) panel.scrollIntoView({ block: 'center' })
+    if (title.getBoundingClientRect().top < 80) glideTo(panel, { center: true })
   }
   render()
 }
