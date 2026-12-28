@@ -1,25 +1,24 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 const details = [
   [
     'As expressões',
     58,
     13,
     'Os olhos dela estão fechados. O rosto dele aparece de perfil, quase escondido.',
-    'Pra mim, o silêncio da cena começa nessas pálpebras. E pra você?',
+    'Pra mim, os olhos fechados dão uma sensação de silêncio à cena. E pra ti?',
   ],
   [
     'A composição do abraço',
     43,
     8,
     'Um braço cruza a nuca dele. Duas mãos emolduram o rosto dela.',
-    'Se você seguir a curva dos braços, seu olhar volta ao ponto do beijo.',
+    'Se você seguir a curva dos braços, vai notar como ela conduz o olhar de volta aos rostos.',
   ],
   [
     'Os padrões geométricos',
     36,
     29,
     'Retângulos claros e escuros se alternam no manto.',
-    'Experimente ler essas faixas de cima a baixo, como pausas numa partitura.',
+    'Experimenta ler essas faixas de cima a baixo, como pausas numa partitura.',
   ],
   [
     'Círculos e flores',
@@ -33,7 +32,7 @@ const details = [
     68,
     52,
     'Klimt combinou folha de ouro, tinta a óleo e tinta de bronze.',
-    'Veja como o contorno quase se perde. Onde termina o manto e começa o fundo?',
+    'Repara como o contorno quase se perde. Onde termina o manto e começa o fundo?',
   ],
   [
     'O jardim',
@@ -76,7 +75,6 @@ export function interact(burst) {
     }
   }
 
-  document.querySelector('details').ontoggle = () => ScrollTrigger.refresh()
   const surprise = get('.birthday button')
   surprise.onclick = () => {
     const note = get('.birthday p')
@@ -84,7 +82,6 @@ export function interact(burst) {
     surprise.setAttribute('aria-expanded', !note.hidden)
     const rect = surprise.getBoundingClientRect()
     burst(rect.left + rect.width / 2, rect.top + rect.height / 2)
-    ScrollTrigger.refresh()
   }
   const art = get('.painting img'),
     gallery = get('.painting')
@@ -116,7 +113,7 @@ export function interact(burst) {
       return
     }
     const [name, x, y, fact, reading] = details[index]
-    if (!art.dataset.full) {
+    if (!art.dataset.full && gallery.clientWidth * 2.6 > 1250) {
       art.srcset = ''
       art.src = '/images/kiss.webp'
       art.dataset.full = 'true'
@@ -152,14 +149,21 @@ export function interact(burst) {
     else if (current !== -1 && e.target === art) show(-1)
   }
   const shine = get('#shine')
+  const lens = shine.querySelector('span')
   let position = 0
+  let pending = null
   function light(e) {
-    const rect = shine.getBoundingClientRect()
-    const x = e.clientX - rect.x,
-      y = e.clientY - rect.y
-    shine.style.setProperty('--x', x + 'px')
-    shine.style.setProperty('--y', y + 'px')
-    burst(e.clientX, e.clientY, 3)
+    if (!pending)
+      requestAnimationFrame(() => {
+        const { clientX, clientY } = pending
+        pending = null
+        const rect = shine.getBoundingClientRect()
+        const offset = (v) => Math.max(-50, Math.min(50, 100 * v - 50)) + '%'
+        lens.style.setProperty('--x', offset((clientX - rect.left) / rect.width))
+        lens.style.setProperty('--y', offset((clientY - rect.top) / rect.height))
+        burst(clientX, clientY, 3)
+      })
+    pending = e
   }
   shine.onpointermove = light
   shine.onpointerdown = (e) => {

@@ -8,7 +8,72 @@
     transform: scaleY(0.3);
   }
 }
+@keyframes enter-page {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes open-art {
+  from {
+    clip-path: inset(12% 45%);
+  }
+  to {
+    clip-path: inset(0% 0%);
+  }
+}
+@keyframes recede {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(14%) scale(1.08);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-2%, -2%, 0);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate3d(0, -13%, 0);
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the page as the nearest scroll container for each view timeline. */
+  .native-scroll section {
+    overflow: clip;
+  }
+  #dust.drift {
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .native-scroll #inicio {
+    view-timeline-name: --intro;
+  }
+  .native-scroll .scene {
+    animation: recede linear both;
+    animation-timeline: --intro;
+    animation-range: exit 0% exit 100%;
+  }
+  .native-scroll :is(.copy, .caption, #fim > div, .print, .atlas figure, .birthday) {
+    animation: enter-page ease-out backwards;
+    animation-timeline: view();
+    animation-range: cover 0% cover 23%;
+  }
+  .native-scroll .painting {
+    animation: open-art ease-out backwards;
+    animation-timeline: view();
+    animation-range: cover 0% cover 24%;
+  }
+  /* Focusing a link must not move it between pointerdown and pointerup. */
+  .native-scroll :is(.copy, .caption, #fim > div, .birthday):focus-within {
+    opacity: 1 !important;
+  }
   html {
     scroll-behavior: smooth;
   }

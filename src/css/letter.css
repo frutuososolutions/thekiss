@@ -117,8 +117,10 @@
   perspective: 1200px;
   transition: translate 0.5s;
 }
-#envelope:hover {
-  translate: 0 -4px;
+@media (hover: hover) {
+  #envelope:hover {
+    translate: 0 -4px;
+  }
 }
 #envelope > span {
   position: absolute;
@@ -332,5 +334,24 @@
   }
   .mail {
     gap: 2svh;
+  }
+}
+@media (pointer: coarse), (max-width: 850px) {
+  #envelope {
+    filter: none;
+    box-shadow:
+      0 16px 26px #0009,
+      0 0 24px #fabc391c;
+  }
+  #envelope .wax {
+    filter: none;
+  }
+  #post:before {
+    filter: none;
+    opacity: 0.19;
+  }
+  #post:after {
+    mix-blend-mode: normal;
+    opacity: 0.04;
   }
 }

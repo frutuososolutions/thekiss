@@ -1,7 +1,6 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 const questions = [
   [
-    'Em que cidade o casal apareceu em público pela primeira vez?',
+    'Em que cidade a pintura foi exposta pela primeira vez?',
     ['Ravena', 'Viena', 'Florença'],
     1,
     'Foi em Viena, na Kunstschau de 1908.',
@@ -19,7 +18,7 @@ const questions = [
     'Ravena ganhou duas visitas em 1903.',
   ],
   [
-    'O que você viu no manto dele?',
+    'Que formas você viu no manto dele?',
     ['Só flores azuis', 'Retângulos claros e escuros', 'Listras em zigue-zague'],
     1,
     'Os retângulos fazem companhia às curvas do vestido.',
@@ -57,11 +56,11 @@ export function quiz(burst, motion) {
       ? 'Resultado'
       : 'Pergunta ' + (index + 1) + ' de ' + questions.length
     if (done) {
-      title.textContent = score + ' de 6, Mayara!'
+      title.textContent = score + ' de 6, May!'
       feedback.textContent =
         score === 6
           ? 'Vou precisar de perguntas mais difíceis no próximo livro.'
-          : 'A comissão de uma pessoa só decidiu por unanimidade. O título continua sendo seu.'
+          : 'A comissão de uma pessoa só decidiu por unanimidade. O título continua sendo teu.'
       next.textContent = 'Jogar de novo'
     } else {
       const [prompt, options, correct, note] = questions[index]
@@ -79,14 +78,13 @@ export function quiz(burst, motion) {
           } else button.className = 'wrong'
           for (const b of choices.children) b.disabled = true
           choices.children[correct].className = 'right'
-          feedback.textContent = (ok ? 'Acertou, Mayara! ' : 'Quase! ') + note
+          feedback.textContent = (ok ? 'Acertou, May! ' : 'Quase! ') + note
           find('progress').value = index + 1
           next.textContent = index === questions.length - 1 ? 'Ver resultado' : 'Próxima pergunta →'
           next.hidden = false
           next.focus({ preventScroll: true })
           if (next.getBoundingClientRect().bottom > innerHeight - 35)
             next.scrollIntoView({ block: 'center' })
-          ScrollTrigger.refresh()
         }
       })
     }
@@ -98,7 +96,6 @@ export function quiz(burst, motion) {
         ],
         { duration: 420 },
       )
-    ScrollTrigger.refresh()
   }
   next.onclick = () => {
     if (index === questions.length) index = score = 0

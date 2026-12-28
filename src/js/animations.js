@@ -1,63 +1,84 @@
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger)
-
 export function animate() {
   const sun = document.querySelector('.sun')
+  const rays = document.createDocumentFragment()
   for (let i = 0; i < 48; i++) {
     const ray = document.createElementNS(sun.namespaceURI, 'path')
     ray.setAttribute('d', 'M0 19V' + (i % 4 === 0 ? 38 : i % 2 ? 25 : 31))
     ray.setAttribute('transform', 'rotate(' + i * 7.5 + ')')
-    sun.firstElementChild.append(ray)
+    rays.append(ray)
   }
-  const sections = gsap.utils.toArray('section[id]')
+  sun.firstElementChild.append(rays)
+
+  const sections = Array.from(document.querySelectorAll('section[id]'))
   const number = document.querySelector('footer span')
+  const progress = document.querySelector('footer i')
   const header = document.querySelector('header')
-  let previous = 0
+  let previous = 0,
+    chapter = 0,
+    tops = []
   const update = () => {
-    if (Math.abs(scrollY - previous) > 8 || scrollY < 60) {
-      header.classList.toggle('reading', scrollY > 60 && scrollY > previous)
-      previous = scrollY
+    const y = scrollY
+    const center = y + innerHeight / 2
+    if (Math.abs(y - previous) > 8 || y < 60) {
+      header.classList.toggle('reading', y > 60 && y > previous)
+      previous = y
     }
-    const index = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight / 2).length
-    number.textContent = '0' + index
-    document.querySelector('footer i').style.transform = 'scaleX(' + index / sections.length + ')'
+    const index = tops.filter((top) => top <= center).length
+    if (index !== chapter) {
+      chapter = index
+      number.textContent = '0' + index
+      progress.style.transform = 'scaleX(' + index / sections.length + ')'
+    }
   }
+  // A new quiz question, opened photo or rotation can move all subsequent chapters.
+  const observer = new ResizeObserver(() => {
+    if (document.querySelector('#book').hidden) return
+    tops = sections.map((s) => s.offsetTop)
+    update()
+  })
+  document.querySelectorAll('main section').forEach((s) => observer.observe(s))
   addEventListener('scroll', update, { passive: true })
-  update()
+
+  if (
+    CSS.supports('animation-timeline: view()') &&
+    CSS.supports('animation-range: cover 0% cover 25%')
+  ) {
+    document.querySelector('#book').classList.add('native-scroll')
+  } else {
+    setupScrollTrigger()
+  }
+}
+
+async function setupScrollTrigger() {
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+  ])
+  gsap.registerPlugin(ScrollTrigger)
+  ScrollTrigger.config({ ignoreMobileResize: true })
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.intro > *', { opacity: 0, y: 18, stagger: 0.16, duration: 1.35, ease: 'power2.out' })
-    gsap.from('.scene', { opacity: 0, duration: 1.8 })
     gsap.to('.scene', {
-      yPercent: 18,
-      scale: 1.13,
+      yPercent: 14,
+      scale: 1.08,
+      ease: 'none',
       scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
     })
     gsap.from('.painting', {
       clipPath: 'inset(12% 45%)',
-      scale: 1.1,
       scrollTrigger: { trigger: '.painting', start: 'top 97%', end: 'top 65%', scrub: true },
     })
-    for (const el of document.querySelectorAll('.copy,.caption,#fim div')) {
+    for (const el of document.querySelectorAll(
+      '.copy,.caption,#fim > div,.print,.atlas figure,.birthday',
+    )) {
       gsap.from(el, {
         opacity: 0,
-        y: 35,
-        duration: 1,
-        scrollTrigger: { trigger: el, start: 'top 97%' },
+        y: 32,
+        duration: 0.85,
+        scrollTrigger: { trigger: el, start: 'top 96%', toggleActions: 'play none none reset' },
       })
     }
-    for (const target of document.querySelectorAll('.print,.atlas figure,.birthday')) {
-      gsap.from(target, {
-        yPercent: 9,
-        rotation: 2,
-        scrollTrigger: { trigger: target, start: 'top bottom', end: 'bottom top', scrub: true },
-      })
-    }
-    gsap.from('.atlas p', {
-      opacity: 0,
-      y: 20,
-      stagger: 0.3,
-      scrollTrigger: { trigger: '.atlas .copy', start: 'top 90%' },
-    })
+    const resize = new ResizeObserver(() => ScrollTrigger.refresh(true))
+    resize.observe(document.querySelector('main'))
+    return () => resize.disconnect()
   })
 }

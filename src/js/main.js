@@ -1,6 +1,4 @@
 import '../css/responsive.css'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { animate } from './animations'
 import { particles } from './particles'
 import { interact } from './interactions'
@@ -10,84 +8,143 @@ import { certificate } from './certificate'
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const burst = particles(motion)
 const get = (s) => document.querySelector(s)
-const post = get('#post'),
-  book = get('#book'),
-  letter = get('#letter'),
-  mail = get('.mail')
+const post = get('#post')
+const book = get('#book')
+const letter = get('#letter')
+const mail = get('.mail')
 let started = false
 history.scrollRestoration = 'manual'
-function showLetter() {
-  mail.inert = true
-  get('.scene img').loading = 'eager'
-  const show = () => {
-    letter.hidden = false
-    letter.focus({ preventScroll: true })
-    if (!motion.matches) {
-      gsap.fromTo(
-        letter,
-        { y: 48, scale: 0.8, opacity: 0, rotate: -2 },
-        { y: 0, scale: 1, opacity: 1, rotate: 0, duration: 1.05, ease: 'power3.out' },
-      )
-      gsap.fromTo(
-        '#letter>*',
-        { opacity: 0, y: 9 },
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.24, delay: 0.45 },
-      )
-    }
+
+// Prepare the next screen once the letter is still, outside the tap transition.
+function prepareBook() {
+  if (post.hidden || letter.hidden || letter.inert) return
+  book.inert = true
+  book.classList.add('preparing')
+  const pages = Array.from(book.querySelectorAll('section'))
+  for (const page of pages) page.classList.add('waiting')
+  book.hidden = false
+  function preparePage() {
+    if (letter.inert || post.hidden) return
+    pages.shift().classList.remove('waiting')
+    if (pages.length) requestAnimationFrame(preparePage)
   }
-  if (motion.matches) {
-    mail.hidden = true
-    return show()
-  }
-  const r = get('.wax').getBoundingClientRect()
-  burst(r.x + r.width / 2, r.y + r.height / 2)
-  gsap
-    .timeline({
-      onComplete: () => {
-        mail.hidden = true
-      },
-    })
-    .to('.wax i', {
-      xPercent: (i) => (i ? 58 : -58),
-      rotate: (i) => (i ? 16 : -16),
-      opacity: 0,
-      duration: 0.57,
-    })
-    .to('.flap', { rotationX: 175, duration: 0.85, ease: 'power2.inOut' }, 0.32)
-    .to('.flap span,#open,.mail .starline', { opacity: 0, duration: 0.32 }, 0.36)
-    .to('.insert', { yPercent: -56, duration: 1, ease: 'power2.inOut' }, 0.95)
-    .to(mail, { y: 74, duration: 1 }, 0.95)
-    .call(show, [], 1.52)
-    .to(mail, { y: 215, opacity: 0, duration: 0.65 }, 1.55)
+  requestAnimationFrame(preparePage)
 }
-get('#envelope').onclick = get('#open').onclick = showLetter
-get('#unwrap').onclick = () => {
-  letter.inert = true
-  function enter() {
-    post.hidden = true
-    book.hidden = false
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    get('#inicio').focus({ preventScroll: true })
-    if (!started) {
-      interact(burst)
-      quiz(burst, motion)
-      certificate(burst, motion)
-      animate()
-      started = true
+
+// Native transform/opacity animations can continue even when the main thread is busy.
+function play(element, frames, duration, delay = 0, fill = 'both') {
+  return element.animate(frames, { duration, delay, fill, easing: 'cubic-bezier(.3,.05,.2,1)' })
+}
+
+async function showLetter() {
+  if (mail.inert) return
+  mail.inert = true
+  if (!motion.matches) {
+    const r = get('.wax').getBoundingClientRect()
+    burst(r.left + r.width / 2, r.top + r.height / 2)
+    document.querySelectorAll('.wax i').forEach((half, i) => {
+      const sign = i ? 1 : -1
+      play(
+        half,
+        [
+          { transform: 'translateX(0) rotate(0)', opacity: 1 },
+          { transform: 'translateX(' + sign * 58 + '%) rotate(' + sign * 16 + 'deg)', opacity: 0 },
+        ],
+        570,
+      )
+    })
+    play(get('.flap'), { transform: ['rotateX(0)', 'rotateX(175deg)'] }, 850, 320)
+    for (const el of document.querySelectorAll('.flap span,#open,.mail .starline')) {
+      play(el, { opacity: [1, 0] }, 320, 360)
     }
-    ScrollTrigger.refresh()
+    play(get('.insert'), { transform: ['translateY(0)', 'translateY(-56%)'] }, 1000, 950)
+    const exit = play(
+      mail,
+      [
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: 'translateY(60px)', opacity: 1, offset: 0.55 },
+        { transform: 'translateY(215px)', opacity: 0 },
+      ],
+      1250,
+      950,
+    )
+    exit.finished.then(() => {
+      mail.hidden = true
+      for (const animation of mail.getAnimations({ subtree: true })) animation.cancel()
+    })
+    await play(mail.querySelector('.sender'), { opacity: [1, 0] }, 350, 1170).finished
+  } else {
+    mail.hidden = true
   }
-  if (motion.matches) return enter()
-  gsap.to(post, {
-    opacity: 0,
-    scale: 1.05,
-    duration: 0.75,
-    onComplete: () => {
-      gsap.set(post, { clearProps: 'all' })
-      enter()
-      gsap.from(book, { opacity: 0, duration: 0.85 })
-    },
-  })
+  letter.hidden = false
+  letter.focus({ preventScroll: true })
+  if (!motion.matches) {
+    play(
+      letter,
+      [
+        { transform: 'translateY(48px) scale(.8) rotate(-2deg)', opacity: 0 },
+        { transform: 'none', opacity: 1 },
+      ],
+      1050,
+      0,
+      'backwards',
+    )
+    Array.from(letter.children).forEach((el, i) => {
+      play(
+        el,
+        [
+          { opacity: 0, transform: 'translateY(9px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        750,
+        450 + i * 240,
+        'backwards',
+      )
+    })
+  }
+  const hero = get('.scene img')
+  hero.loading = 'eager'
+  setTimeout(prepareBook, motion.matches ? 0 : 2050)
+}
+
+get('#envelope').onclick = get('#open').onclick = showLetter
+get('#unwrap').onclick = async () => {
+  if (letter.inert) return
+  letter.inert = true
+  if (!motion.matches) {
+    await play(post, { opacity: [1, 0] }, 550).finished
+  }
+  post.hidden = true
+  book.inert = false
+  book.classList.remove('preparing')
+  for (const page of book.querySelectorAll('.waiting')) page.classList.remove('waiting')
+  book.hidden = false
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  if (!started) {
+    interact(burst)
+    quiz(burst, motion)
+    certificate(burst, motion)
+    animate()
+    started = true
+  }
+  const intro = get('#inicio')
+  intro.focus({ preventScroll: true })
+  // Fade just the opening screen, never a layer the height of the entire book.
+  if (!motion.matches) {
+    play(intro, { opacity: [0, 1] }, 950, 0, 'backwards')
+    Array.from(get('.intro').children).forEach((el, i) => {
+      play(
+        el,
+        [
+          { opacity: 0, transform: 'translateY(18px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        950,
+        120 + 135 * i,
+        'backwards',
+      )
+    })
+  }
 }
 get('#again').onclick = (e) => {
   e.preventDefault()
@@ -95,11 +152,9 @@ get('#again').onclick = (e) => {
   history.replaceState(null, '', location.pathname)
   book.hidden = true
   post.hidden = false
+  for (const animation of post.getAnimations({ subtree: true })) animation.cancel()
   letter.hidden = true
   letter.inert = mail.inert = false
-  gsap.set('.mail,.insert,.wax i,.flap,.flap span,#open,.mail .starline,#letter,#letter>*', {
-    clearProps: 'all',
-  })
   mail.hidden = false
   window.scrollTo({ top: 0, behavior: 'instant' })
   get('#envelope').focus()

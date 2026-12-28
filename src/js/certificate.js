@@ -1,6 +1,3 @@
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
 export function certificate(burst, motion) {
   const get = (s) => document.querySelector(s)
   const pad = get('#signature'),
@@ -66,13 +63,13 @@ export function certificate(burst, motion) {
   get('#clear').onclick = clear
   issue.onclick = async () => {
     if (length < 0.06) {
-      error.textContent = 'Falta sua assinatura, Mayara. Faça um traço no papel.'
+      error.textContent = 'Falta a sua assinatura, May. Faça um traço no papel.'
       return
     }
     issue.disabled = get('#clear').disabled = true
     issue.textContent = 'Preparando o selo…'
     try {
-      const { makeDocument } = await import('./document')
+      const [{ makeDocument }, { gsap }] = await Promise.all([import('./document'), import('gsap')])
       const { png, pdf } = await makeDocument(pad)
       links[0].href = URL.createObjectURL(png)
       links[1].href = URL.createObjectURL(pdf)
@@ -82,7 +79,7 @@ export function certificate(burst, motion) {
       share.hidden = !(navigator.share && navigator.canShare?.({ files: [file] }))
       issued.hidden = false
       form.hidden = true
-      ScrollTrigger.refresh()
+
       issued.scrollIntoView({ block: 'center', behavior: 'instant' })
       links[0].focus({ preventScroll: true })
       if (!motion.matches) {
@@ -123,7 +120,7 @@ export function certificate(burst, motion) {
     clear()
     form.hidden = false
     issued.hidden = true
-    ScrollTrigger.refresh()
+
     form.scrollIntoView({ block: 'center' })
   }
   share.onclick = async () => {
@@ -131,7 +128,7 @@ export function certificate(burst, motion) {
       await navigator.share({ title: 'The Kiss', files: [file] })
     } catch (e) {
       if (e.name !== 'AbortError')
-        get('#issued p').textContent = 'O compartilhamento não abriu. Use Baixar PNG.'
+        get('#issued p').textContent = 'O compartilhamento não abriu. Use a opção Baixar PNG.'
     }
   }
 }

@@ -129,14 +129,14 @@ export async function makeDocument(signature) {
   type('✦', '32px serif', 193, 950, bronze)
   type('Certificado de reconhecimento', '60px Klimt', 276)
   type('Certifica-se que', 'italic 34px Klimt', 353)
-  type('Mayara K.', '113px Pen', 473)
+  type('May', '113px Pen', 473)
   type('recebe simbolicamente o título de', '32px Klimt', 549)
   type('Fã Nº 1 de The Kiss — Gustav Klimt', '47px Klimt', 619, 950, bronze)
   type('Em reconhecimento ao seu apreço, admiração e interesse pela obra.', '28px Klimt', 680)
   c.drawImage(signature, 584, 709, 320, 100)
   type('FruFru', '69px Pen', 795, 1156)
   for (const [x, name] of [
-    [744, 'Mayara K.'],
+    [744, 'May'],
     [1156, 'FruFru'],
   ]) {
     line(x - 156, 820, x + 156, 820)

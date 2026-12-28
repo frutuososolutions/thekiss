@@ -60,6 +60,11 @@ nav {
   position: fixed;
   z-index: 5;
 }
+#dust.drift {
+  width: 104%;
+  height: 118vh;
+  height: 118lvh;
+}
 header,
 footer {
   display: flex;
@@ -175,6 +180,15 @@ footer i {
 
 [hidden] {
   display: none !important;
+}
+#book.preparing {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  overflow: clip;
+}
+#book.preparing .waiting {
+  display: none;
 }
 header:before {
   content: '';
@@ -471,10 +485,15 @@ figcaption,
   background: #110e08;
 }
 #shine:before,
-#shine span {
+#shine span,
+#shine span:before,
+#shine span:after {
   content: '';
   position: absolute;
   inset: 0;
+}
+#shine:before,
+#shine span:before {
   background: url('/images/foil.webp') center/cover;
 }
 #shine:before {
@@ -482,10 +501,16 @@ figcaption,
   filter: grayscale(0.85);
 }
 #shine span {
-  background-image:
-    radial-gradient(circle at var(--x, 48%) var(--y, 46%), #ffec8d88, transparent 32%),
-    url('/images/foil.webp');
-  mask-image: radial-gradient(circle at var(--x, 48%) var(--y, 46%), black 12%, transparent 43%);
+  --x: 0%;
+  --y: 0%;
+  transform: translate3d(var(--x), var(--y), 0);
+  mask-image: radial-gradient(circle, black 12%, transparent 43%);
+}
+#shine span:before {
+  transform: translate3d(calc(0% - var(--x)), calc(0% - var(--y)), 0);
+}
+#shine span:after {
+  background: radial-gradient(circle, #ffec8d88, transparent 32%);
 }
 #retrato:before {
   background:
@@ -562,6 +587,10 @@ progress {
 #form,
 #issued {
   text-align: center;
+}
+/* Keep the pen and buttons still when the validation message clears. */
+#error {
+  min-height: 2.7em;
 }
 #signature {
   display: block;
