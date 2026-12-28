@@ -51,7 +51,7 @@ export function quiz(burst, motion) {
     const done = index === questions.length
     choices.replaceChildren()
     next.hidden = !done
-    find('a').hidden = !done
+    find('[data-chapter]').hidden = !done
     feedback.textContent = ''
     find('progress').value = index
     find('#count').textContent = done

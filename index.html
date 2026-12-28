@@ -44,9 +44,9 @@
     </div>
     <div id="book" hidden>
       <header>
-        <a href="#inicio" aria-label="Voltar ao início"
-          ><img src="/images/monogram.svg" width="50" height="50" alt=""
-        /></a>
+        <button type="button" data-chapter="inicio" aria-label="Voltar ao início">
+          <img src="/images/monogram.svg" width="50" height="50" alt="" />
+        </button>
         <button id="sound" aria-pressed="false" aria-label="Som ambiente">
           <span class="wave"><i></i><i></i><i></i><i></i><i></i></span
           ><span id="soundText">Som off</span>
@@ -56,10 +56,15 @@
         </button>
       </header>
       <nav id="chapters" hidden aria-label="Capítulos">
-        <a href="#inicio">Prólogo</a><a href="#historia">I · Viena</a><a href="#artista">II · Klimt</a
-        ><a href="#obra">III · Detalhes</a><a href="#ouro">IV · O ouro</a
-        ><a href="#retrato">V · Notas de margem</a><a href="#quiz">VI · Quiz</a
-        ><a href="#certificado">VII · Certificação</a><a href="#fim">Epílogo</a>
+        <button type="button" data-chapter="inicio">Prólogo</button>
+        <button type="button" data-chapter="historia">I · Viena</button>
+        <button type="button" data-chapter="artista">II · Klimt</button>
+        <button type="button" data-chapter="obra">III · Detalhes</button>
+        <button type="button" data-chapter="ouro">IV · O ouro</button>
+        <button type="button" data-chapter="retrato">V · Notas de margem</button>
+        <button type="button" data-chapter="quiz">VI · Quiz</button>
+        <button type="button" data-chapter="certificado">VII · Certificação</button>
+        <button type="button" data-chapter="fim">Epílogo</button>
       </nav>
       <main>
         <section id="inicio" tabindex="-1">
@@ -86,7 +91,7 @@
               May, você já conhece essa obra.
               <em>Quantos detalhes tu consegue encontrar? vamo ver né</em>
             </h1>
-            <a class="action" href="#historia">Virar a página ↓</a>
+            <button type="button" class="action" data-chapter="historia">Virar a página ↓</button>
           </div>
         </section>
         <section id="historia">
@@ -278,8 +283,8 @@
             <h3 tabindex="-1"></h3>
             <div id="choices"></div>
             <p id="feedback" role="status"></p>
-            <button id="next" class="action" hidden>Próxima pergunta →</button
-            ><a class="action" href="#certificado" hidden>Ir à cerimônia ↓</a>
+            <button id="next" class="action" hidden>Próxima pergunta →</button>
+            <button type="button" class="action" data-chapter="certificado" hidden>Ir à cerimônia ↓</button>
           </div>
         </section>
         <section id="certificado">
@@ -322,7 +327,8 @@
             <p>Espero que você tenha se divertido com a visita ao museu improvisado do FruFru.</p>
             <p>Na próxima, eu te empresto um livro. sem assunto nerd e chato, prometo de dedinho.</p>
             <p>— FruFru</p>
-            <a href="#inicio" id="again">Reler a carta</a><a href="#certificado">Ver certificado</a>
+            <button type="button" id="again">Reler a carta</button>
+            <button type="button" data-chapter="certificado">Ver certificado</button>
           </div>
         </section>
       </main>

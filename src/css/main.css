@@ -95,7 +95,7 @@ header img {
 #sound,
 .action,
 small,
-#fim a,
+#fim button,
 .copy a,
 footer {
   font:
@@ -153,7 +153,7 @@ nav:not([hidden]) {
   z-index: 4;
   background: #0c0b07fa;
   display: grid;
-  place-content: center;
+  place-content: safe center;
   text-align: center;
   gap: 1.4svh;
   overflow: auto;
@@ -662,7 +662,7 @@ progress {
     cursive;
   margin-bottom: 0.7em;
 }
-#fim a {
+#fim button {
   display: inline-block;
   padding: 16px;
 }
