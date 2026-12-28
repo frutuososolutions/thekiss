@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Kiss — Um presente em sete capítulos</title>
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Uma carta ilustrada sobre O Beijo, de Gustav Klimt." />
+    <meta property="og:title" content="The Kiss — Gustav Klimt" />
+    <meta property="og:description" content="Uma viagem pelo ouro e pelos gestos de O Beijo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/share.jpg" />
+    <meta name="theme-color" content="#100e09" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <div id="post">
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="mail">
+        <div class="starline" aria-hidden="true">✦</div>
+        <button id="envelope" aria-label="Abrir carta para Mayara K. de FruFru">
+          <span class="back"></span><span class="insert" aria-hidden="true">✦</span
+          ><span class="sides"></span><span class="pocket"></span>
+          <span class="flap"><span>Para Mayara K.</span></span>
+          <span class="sender">De FruFru</span>
+          <span class="wax" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <button id="open">Toque para abrir</button>
+      </div>
+      <article id="letter" hidden tabindex="-1" aria-label="Carta de FruFru">
+        <div class="starline" aria-hidden="true">✦</div>
+        <p>
+          Como forma de agradecimento por uma bela leitura que você me proporcionou, achei justo
+          consolidar o seu apreço por essa obra com um toque seu. Essa é a forma que encontrei para
+          agradecer. Espero que goste.
+        </p>
+        <p>Assinado, FruFru.</p>
+        <button class="action" id="unwrap">Abrir meu presente</button>
+      </article>
+    </div>
+    <div id="book" hidden>
+      <header>
+        <a href="#inicio" aria-label="Voltar ao início"
+          ><img src="/favicon.svg" width="50" height="50" alt=""
+        /></a>
+        <button id="sound" aria-pressed="false" aria-label="Som ambiente">
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i></span
+          ><span id="soundText">Som off</span>
+        </button>
+        <button id="menu" aria-label="Índice" aria-expanded="false" aria-controls="chapters">
+          <i></i><i></i>
+        </button>
+      </header>
+      <nav id="chapters" hidden aria-label="Capítulos">
+        <a href="#inicio">Prólogo</a><a href="#historia">I · Viena</a><a href="#artista">II · Klimt</a
+        ><a href="#obra">III · Detalhes</a><a href="#ouro">IV · O ouro</a
+        ><a href="#retrato">V · Entre a arte e você</a><a href="#quiz">VI · Quiz</a
+        ><a href="#certificado">VII · Certificação</a><a href="#fim">Epílogo</a>
+      </nav>
+      <main>
+        <section id="inicio" tabindex="-1">
+          <div class="scene">
+            <picture
+              ><source media="(max-width:800px)" srcset="/images/small.webp" />
+              <img
+                src="/images/hero.webp"
+                loading="lazy"
+                alt="O Beijo, de Gustav Klimt. Um casal envolto em ouro."
+            /></picture>
+          </div>
+          <div class="intro">
+            <svg class="sun" viewBox="-120 -40 240 80" aria-hidden="true">
+              <g stroke="currentColor" fill="none">
+                <path d="M-116 0H-34M34 0H116" />
+                <circle r="16" />
+                <circle r="12" />
+                <path d="M0-23Q1-1 12 0Q1 1 0 23Q-1 1-12 0Q-1-1 0-23" fill="currentColor" />
+              </g>
+            </svg>
+            <small>The Kiss · Gustav Klimt</small>
+            <h1>
+              Mayara, esta obra você já conhece.
+              <em>Mas talvez ainda existam detalhes que mereçam o seu olhar.</em>
+            </h1>
+            <a class="action" href="#historia">Virar a página ↓</a>
+          </div>
+        </section>
+        <section id="historia">
+          <div class="copy">
+            <small>Capítulo I</small>
+            <h2>Onde tudo <em>começou</em></h2>
+            <p>Mayara, você me emprestou um livro. Posso te emprestar uma tarde em Viena?</p>
+            <p>
+              Imagine os bondes nessa avenida. Em 1897, Klimt e outros artistas fundaram a Secessão de
+              Viena. Queriam liberdade para escolher o que expor e abrir espaço para a arte de fora.
+            </p>
+          </div>
+          <figure class="print">
+            <img
+              src="/images/vienna.webp"
+              loading="lazy"
+              width="1600"
+              height="1208"
+              alt="Carruagens entre as árvores e os edifícios do Opernring"
+            />
+            <figcaption>Opernring, Viena · 1890–1900</figcaption>
+          </figure>
+        </section>
+        <section class="atlas">
+          <figure>
+            <svg
+              viewBox="0 0 495 423"
+              role="img"
+              aria-label="Mapa ilustrativo de Viena, na Áustria, até Ravena, na Itália, a sudoeste"
+            >
+              <image href="/images/map.svg" width="495" height="423" />
+              <path
+                d="M309 132 Q174 122 172 310"
+                stroke="currentColor"
+                fill="none"
+                stroke-dasharray="4 6"
+              />
+              <circle cx="309" cy="132" r="5" />
+              <circle cx="172" cy="310" r="5" />
+              <text x="320" y="125">Viena</text>
+              <text x="65" y="320">Ravena</text>
+              <text x="98" y="78" class="country">ÁUSTRIA</text>
+              <text x="30" y="265" class="country">ITÁLIA</text>
+            </svg>
+            <figcaption>Viena e Ravena · mapa ilustrativo</figcaption>
+          </figure>
+          <div class="copy">
+            <p>
+              <small>1903 · Ravena</small>Acompanhe Klimt até a Itália. Ele visitou Ravena duas vezes
+              naquele ano. Guarde o brilho dos mosaicos bizantinos que ele viu por lá.
+            </p>
+            <p>
+              <small>1908 · Viena</small>Na exposição Kunstschau, o público viu o casal pela primeira
+              vez. O Estado austríaco comprou a tela ali mesmo, no auge do período dourado do artista.
+            </p>
+            <p>
+              <small>Hoje · Belvedere Superior</small>Se você for a Viena, é lá que pode ver
+              <em>O Beijo</em>. O museu data a pintura de 1908–1909.
+            </p>
+          </div>
+        </section>
+        <section id="artista">
+          <figure class="print">
+            <img
+              src="/images/cat.webp"
+              width="1352"
+              height="1800"
+              loading="lazy"
+              alt="Klimt sorri com um gato no colo no jardim do ateliê"
+            />
+            <figcaption>Moriz Nähr · Viena, maio de 1911</figcaption>
+          </figure>
+          <div class="copy">
+            <small>Capítulo II</small>
+            <h2>O homem por trás <em>do ouro</em></h2>
+            <p>Antes de procurar o ouro, repare em quem roubou a cena no jardim do ateliê.</p>
+            <p>
+              Klimt começou pintando decorações com o irmão Ernst e o artista Franz Matsch. Mais tarde,
+              foi o primeiro presidente da Secessão.
+            </p>
+            <p>
+              O amigo Maximilian Lenz contou que, diante dos mosaicos de Ravena, Klimt ficou em
+              silêncio, visivelmente comovido. Você já ficou assim diante de uma página?
+            </p>
+            <details>
+              <summary>Espiar o ateliê</summary>
+              <figure>
+                <img
+                  src="/images/studio.webp"
+                  width="1000"
+                  height="562"
+                  loading="lazy"
+                  alt="Luz de uma grande janela sobre duas telas em cavaletes"
+                />
+                <figcaption>Ateliê de Klimt · Moriz Nähr, por volta de 1917</figcaption>
+              </figure>
+            </details>
+          </div>
+        </section>
+        <section id="obra">
+          <div class="copy">
+            <small>Capítulo III</small>
+            <h2>O que os olhos não percebem <em>de imediato</em></h2>
+            <p>
+              Para alguém tão observadora quanto você, seria injusto mostrar essa pintura sem permitir
+              que cada detalhe fosse explorado.
+            </p>
+          </div>
+          <div class="explorer">
+            <div class="painting">
+              <img
+                src="/images/book.webp"
+                srcset="/images/book.webp 1250w, /images/kiss.webp 2700w"
+                sizes="(max-width:800px) 96vw, 55vw"
+                loading="lazy"
+                alt="O Beijo, pintura completa com seis pontos de exploração"
+              />
+            </div>
+            <div class="caption">
+              <div class="controls">
+                <button aria-label="Detalhe anterior">←</button
+                ><button id="resetView">Obra inteira</button
+                ><button aria-label="Próximo detalhe">→</button>
+              </div>
+              <div aria-live="polite">
+                <h3>O Beijo</h3>
+                <p>Toque em um ponto dourado ou deslize para ver os detalhes.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="ouro">
+          <div class="copy">
+            <small>Capítulo IV</small>
+            <h2>O ouro e suas <em>inspirações</em></h2>
+            <p>
+              Lembra de Ravena, Mayara? Nas paredes de São Vital, os pedacinhos de mosaico devolvem a
+              luz em ângulos diferentes. Mude de lugar e o desenho parece se mexer.
+            </p>
+            <p>
+              Klimt levou um pouco desse efeito para a tela. Com a folha de ouro sobre a superfície, a
+              luz da sala também participa da pintura.
+            </p>
+          </div>
+          <figure>
+            <button id="shine" aria-label="Iluminar o próximo detalhe dourado"><span></span></button>
+            <figcaption>Toque ou arraste a luz sobre o manto</figcaption>
+          </figure>
+        </section>
+        <section id="retrato">
+          <div class="birthday">
+            <small>20.05.2026</small
+            ><button aria-label="Abrir uma nota de aniversário" aria-expanded="false">16</button
+            ><em>anos</em>
+            <p hidden>
+              Que nunca te faltem amigos que devolvam os livros, de preferência com um presente dentro.
+            </p>
+          </div>
+          <div class="copy">
+            <small>Capítulo V</small>
+            <h2>Entre a arte <em>e você</em></h2>
+            <p>
+              Mayara, se eu pintasse seu retrato, ia precisar de duas versões. Uma pra quem acabou de te
+              conhecer. Outra pra quem já tentou ficar sério quando você resolve falar.
+            </p>
+            <p>
+              Na segunda, eu deixaria uma luz acesa depois da meia-noite. E teria de pintar depressa.
+              Com tanta coisa que você inventa de fazer, duvido que ficasse parada.
+            </p>
+            <p>
+              O difícil seria acertar aquele olhar de quem decidiu terminar uma coisa e vai até o fim.
+              Pra isso eu usaria a maior tela que encontrasse.
+            </p>
+            <p><em>Sim, baixinha. A maior.</em></p>
+          </div>
+        </section>
+        <section id="quiz">
+          <div class="copy">
+            <small>Capítulo VI</small>
+            <h2>Quanto você conhece <em>The Kiss?</em></h2>
+            <p>O livro me rendeu uma boa leitura. Vamos ver o que estas páginas renderam pra você.</p>
+          </div>
+          <div class="questions">
+            <small id="count"></small
+            ><progress max="6" value="0" aria-label="Perguntas respondidas"></progress>
+            <h3 tabindex="-1"></h3>
+            <div id="choices"></div>
+            <p id="feedback" role="status"></p>
+            <button id="next" class="action" hidden>Próxima pergunta →</button
+            ><a class="action" href="#certificado" hidden>Ir à cerimônia ↓</a>
+          </div>
+        </section>
+        <section id="certificado">
+          <div class="copy">
+            <small>Capítulo VII · Oficialíssima</small>
+            <h2>Certificação de Fã Nº 1 de <em>The Kiss</em></h2>
+            <p>
+              Depois de tudo isso, Mayara, acredito que esteja na hora de reconhecer oficialmente algo
+              que provavelmente você já sabia.
+            </p>
+          </div>
+          <div id="form">
+            <label for="signature">Assine aqui com o dedo ou o mouse</label>
+            <canvas id="signature" aria-label="Área para assinatura manuscrita"></canvas>
+            <button id="clear">Apagar e refazer</button>
+            <p class="privacy">
+              Sua assinatura fica só nesta página até você recarregar. Só sai do navegador se você
+              baixar ou compartilhar o certificado.
+            </p>
+            <button class="action" id="issue">Emitir meu certificado</button>
+            <p id="error" role="alert"></p>
+          </div>
+          <div id="issued" hidden>
+            <div class="medal" aria-hidden="true">Nº 1</div>
+            <img
+              id="preview"
+              alt="Certificado de reconhecimento de Mayara K. como Fã Nº 1 de The Kiss — Gustav Klimt. Documento comemorativo assinado por Mayara e FruFru."
+            />
+            <div class="downloads">
+              <a download="the-kiss.png">Baixar PNG</a><a download="the-kiss.pdf">Baixar PDF</a
+              ><button id="share" hidden>Compartilhar</button><button id="redo">Assinar de novo</button>
+            </div>
+            <p role="status"></p>
+          </div>
+        </section>
+        <section id="fim">
+          <div>
+            <div class="starline" aria-hidden="true">✦</div>
+            <p>
+              Alguns presentes são comprados. Outros são construídos com tempo, atenção e um pouco de
+              criatividade.
+            </p>
+            <p>Obrigado pela leitura, Mayara.</p>
+            <p>Espero que tenha gostado do seu presente.</p>
+            <p>— FruFru</p>
+            <a href="#inicio" id="again">Reler a carta</a><a href="#certificado">Ver certificado</a>
+          </div>
+        </section>
+      </main>
+      <footer aria-hidden="true">
+        <span>01</span>
+        <div><i></i></div>
+        09
+      </footer>
+    </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <audio loop preload="none" src="/audio/nocturne.mp3"></audio>
+  </body>
+</html>

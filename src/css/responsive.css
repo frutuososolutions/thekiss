@@ -1,0 +1,134 @@
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  header {
+    top: 1.6svh;
+  }
+  header img {
+    width: 44px;
+    height: 44px;
+  }
+  footer {
+    bottom: 2.5svh;
+  }
+  footer div {
+    width: 65px;
+  }
+  #inicio {
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .scene img {
+    left: -23%;
+    width: 146%;
+    height: 72%;
+    object-position: center top;
+    mask-image: linear-gradient(black 35%, transparent 95%);
+  }
+  .scene:after {
+    background: linear-gradient(
+      #090805aa,
+      transparent 24%,
+      transparent 32%,
+      #090805df 62%,
+      transparent
+    );
+  }
+  .intro {
+    width: 100%;
+    padding: 43svh 6% 10svh;
+  }
+  .sun {
+    width: clamp(125px, 33vw, 220px);
+  }
+  h1 {
+    font-size: clamp(30px, min(8.6vw, 5.3svh), 56px);
+  }
+  .action {
+    padding: 14px 20px;
+    font-size: 10px;
+  }
+  section {
+    padding: 90px 6%;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .copy,
+  figure,
+  .birthday,
+  .caption,
+  .questions,
+  #form,
+  #artista .print {
+    width: min(100%, 550px);
+  }
+  #artista .print {
+    max-width: 335px;
+  }
+  .atlas figure,
+  #artista figure.print,
+  #retrato .birthday {
+    order: 2;
+  }
+  .print {
+    padding: 7px;
+  }
+  figcaption {
+    font-size: 16px;
+  }
+  .explorer {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .painting {
+    width: min(100%, 56svh);
+    scroll-margin-top: 60px;
+  }
+  .caption {
+    min-height: 285px;
+  }
+  .controls {
+    margin-bottom: 8px;
+  }
+  #retrato:before {
+    background:
+      linear-gradient(#0c0b07 46%, transparent),
+      url('/images/garden.webp') center bottom/100% auto no-repeat;
+  }
+  #quiz .questions {
+    min-height: 390px;
+  }
+  #issued {
+    width: 108%;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  header {
+    top: 1vh;
+  }
+  .sun {
+    width: 12vw;
+  }
+  .intro {
+    padding: 85px 8%;
+    width: 100%;
+  }
+  .scene:after {
+    background: #0a0906b5;
+  }
+  section {
+    padding-block: 75px;
+  }
+  nav:not([hidden]) {
+    font-size: 23px;
+    place-content: start center;
+    padding: 60px 0;
+  }
+}
+@media (max-width: 360px) {
+  .controls button {
+    font-size: 16px;
+    padding-inline: 10px;
+  }
+  h2 {
+    font-size: 36px;
+  }
+}

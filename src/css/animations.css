@@ -1,0 +1,32 @@
+@keyframes breathe {
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes music {
+  to {
+    transform: scaleY(0.3);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .scene img,
+  .sun,
+  .point:before {
+    animation: breathe 16s ease-in-out infinite alternate;
+  }
+  .sun,
+  .point:before {
+    animation-duration: 3s;
+  }
+  #sound[aria-pressed='true'] i {
+    animation: music 0.64s infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

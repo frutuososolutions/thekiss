@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="#cca25c">
+<g id="branch">
+<path fill="none" stroke="#c99a50" d="M4 4Q16 38 78 37T158 15M9 10Q34 30 76 23T122 15M23 22C57 63 94 42 78 32Q68 28 67 40"/>
+<path d="M34 28Q17 13 25 8Q37 14 34 28M42 24Q51 3 67 10Q57 24 42 24M60 36Q86 19 101 30Q84 37 60 36M100 35Q121 19 133 25Q125 33 100 35M105 36Q129 47 141 34Q117 32 105 36M126 14Q152 2 165 12Q138 21 126 14M30 31Q36 51 59 53Q49 37 30 31"/>
+<circle cx="75" cy="13" r="3"/><circle cx="114" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><path d="M163 13l6-3 6 3-6 3Z"/>
+</g><use href="#branch" transform="matrix(0 1 1 0 0 0)"/>
+<path d="M7 7Q33 14 17 17Q14 33 7 7M41 41Q58 47 60 60Q47 58 41 41"/><circle cx="66" cy="66" r="2.4"/></svg>
