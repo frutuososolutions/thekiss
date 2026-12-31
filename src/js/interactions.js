@@ -92,14 +92,6 @@ export function interact(burst) {
     }
   }
 
-  const surprise = get('.birthday button')
-  surprise.onclick = () => {
-    const note = get('.birthday p')
-    note.hidden = !note.hidden
-    surprise.setAttribute('aria-expanded', !note.hidden)
-    const rect = surprise.getBoundingClientRect()
-    burst(rect.left + rect.width / 2, rect.top + rect.height / 2)
-  }
   const art = get('.painting img'),
     gallery = get('.painting')
   const title = get('.caption h3'),

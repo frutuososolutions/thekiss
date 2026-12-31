@@ -46,7 +46,7 @@
   animation-timeline: --intro;
   animation-range: exit 0% exit 100%;
 }
-:where(html:not(.reduce-motion)) .native-scroll :is(.copy, .caption, #fim > div, .print, .atlas figure, .birthday) {
+:where(html:not(.reduce-motion)) .native-scroll :is(.copy, .caption, #fim > div, .print, .atlas figure) {
   animation: enter-page ease-out backwards;
   animation-timeline: view();
   animation-range: cover 0% cover 23%;
@@ -57,7 +57,7 @@
   animation-range: cover 0% cover 24%;
 }
 /* Focusing a link must not move it between pointerdown and pointerup. */
-:where(html:not(.reduce-motion)) .native-scroll :is(.copy, .caption, #fim > div, .birthday):focus-within {
+:where(html:not(.reduce-motion)) .native-scroll :is(.copy, .caption, #fim > div):focus-within {
   opacity: 1 !important;
 }
 :where(html:not(.reduce-motion)) .scene img,

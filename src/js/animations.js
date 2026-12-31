@@ -71,7 +71,7 @@ async function setupScrollTrigger() {
       scrollTrigger: { trigger: '.painting', start: 'top 97%', end: 'top 65%', scrub: true },
     })
     for (const el of document.querySelectorAll(
-      '.copy,.caption,#fim > div,.print,.atlas figure,.birthday',
+      '.copy,.caption,#fim > div,.print,.atlas figure',
     )) {
       gsap.from(el, {
         opacity: 0,

@@ -53,7 +53,6 @@
   }
   .copy,
   figure,
-  .birthday,
   .caption,
   .questions,
   #form,
@@ -64,8 +63,7 @@
     max-width: 335px;
   }
   .atlas figure,
-  #artista figure.print,
-  #retrato .birthday {
+  #artista figure.print {
     order: 2;
   }
   .print {
@@ -87,11 +85,6 @@
   }
   .controls {
     margin-bottom: 8px;
-  }
-  #retrato:before {
-    background:
-      linear-gradient(#0c0b07 46%, transparent),
-      url('/images/garden.webp') center bottom/100% auto no-repeat;
   }
   #quiz .questions {
     min-height: 390px;

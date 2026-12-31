@@ -23,7 +23,7 @@ No PowerShell, use npm.cmd caso a execução de scripts esteja desativada.
 
 Execute `npm run build` e depois `npm run preview`. Abra o endereço local mostrado pelo Vite. Para publicar futuramente na Vercel, use a raiz do projeto, o preset Vite e a saída dist. O vercel.json define também os cabeçalhos de privacidade. A pasta .tools fica fora da publicação.
 
-A homenagem contém nome e data no conteúdo. O título, a descrição e a imagem de compartilhamento são genéricos. A diretiva noindex pede aos buscadores que não indexem a página. Qualquer pessoa com acesso ao endereço poderá ler a homenagem e o código estático. Para uma entrega privada, mantenha o repositório privado e restrinja o acesso à publicação na hospedagem antes de distribuir o endereço.
+A homenagem contém o nome da homenageada no conteúdo. O título, a descrição e a imagem de compartilhamento são genéricos. A diretiva noindex pede aos buscadores que não indexem a página. Qualquer pessoa com acesso ao endereço poderá ler a homenagem e o código estático. Para uma entrega privada, mantenha o repositório privado e restrinja o acesso à publicação na hospedagem antes de distribuir o endereço.
 
 As imagens, a música e as fontes são locais. O site não usa cookies de análise, armazenamento persistente, formulários remotos nem rastreadores. O traço manuscrito e o documento ficam na memória da aba. Recarregar a página descarta ambos. A data vem do relógio do dispositivo. Os downloads ficam sob controle da visitante. A opção de compartilhar só aparece se o navegador aceitar o PNG como arquivo pela Web Share API, normalmente em HTTPS. O arquivo inclui a assinatura.
 
@@ -31,7 +31,7 @@ As imagens, a música e as fontes são locais. O site não usa cookies de análi
 
 1. Abra o envelope, leia a carta e use “Abrir meu presente”. Confira o comportamento com e sem movimento reduzido. O som começa desligado.
 2. Use a rolagem ou o índice. Tab percorre os controles, Enter os ativa e Escape fecha o índice. Abra a fotografia do ateliê.
-3. Toque nos seis pontos da obra. Alterne com gestos horizontais ou com as setas quando um controle estiver em foco. “Obra inteira” restaura o quadro. Arraste a luz pelo manto ou use Enter para mudar o foco. Toque no número de aniversário.
+3. Toque nos seis pontos da obra. Alterne com gestos horizontais ou com as setas quando um controle estiver em foco. “Obra inteira” restaura o quadro. Arraste a luz pelo manto ou use Enter para mudar o foco.
 4. Responda às seis perguntas, peça o resultado e confirme que a cerimônia está disponível com qualquer pontuação. É possível pular o quiz.
 5. Teste a validação em branco. Desenhe um traço fictício com o dedo ou mouse, gire a tela, apague e assine outra vez. Emita e confira o traço, a data e o selo no PNG de 3000 × 2120 e no PDF A4 horizontal de uma página. A prévia usa o mesmo desenho dos arquivos.
 6. Releia a carta e volte ao certificado sem recarregar a aba.

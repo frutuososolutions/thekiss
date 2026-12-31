@@ -232,8 +232,7 @@ section {
 .scene,
 .scene:after,
 #inicio:before,
-#quiz:before,
-#retrato:before {
+#quiz:before {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -315,8 +314,7 @@ small {
 .questions,
 #form,
 .explorer,
-figure,
-.birthday {
+figure {
   width: min(40vw, 610px);
   min-width: 0;
 }
@@ -507,40 +505,32 @@ figcaption,
 #shine span:after {
   background: radial-gradient(circle, #ffec8d88, transparent 32%);
 }
-#retrato:before {
+#retrato {
   background:
-    linear-gradient(90deg, #07070252, #0c0b07 62%),
-    url('/images/garden.webp') left bottom/65% auto no-repeat;
+    linear-gradient(#68451c22, #47280944),
+    #806425 url('/images/garden.webp') center / cover;
 }
-.birthday {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(ellipse, #0d0c07ec 20%, #0d0c07a8 50%, transparent 72%);
-  aspect-ratio: 1;
-  text-shadow: 0 2px 5px black;
+#retrato .copy {
+  width: min(100%, 760px);
+  padding: clamp(34px, 5vw, 72px) clamp(24px, 6vw, 86px);
+  color: #492c17;
+  background:
+    linear-gradient(#fff5d999, #fff1d477),
+    #f2dfb4 url('/images/paper.webp') center / cover;
+  outline: 1px solid #94632488;
+  outline-offset: -11px;
+  box-shadow: 0 12px 38px #38200366;
 }
-.birthday button {
-  font:
-    italic clamp(148px, 17vw, 264px)/0.94 Klimt,
-    serif;
-  letter-spacing: -0.07em;
-  padding-right: 0.07em;
+#retrato :is(p, h2, em, small) {
+  color: inherit;
 }
-.birthday em {
-  font:
-    44px Pen,
-    cursive;
+#retrato h2 {
+  font-size: clamp(38px, 5vw, 68px);
+  margin: 12px 0 24px;
 }
-.birthday p {
-  font-style: italic;
-  font-size: 20px;
-  margin-top: 20px;
-  max-width: 18em;
-  background: #0d0c07e0;
-  padding: 10px;
+#retrato .signature {
+  text-align: right;
+  font: 34px/1.2 Pen, cursive;
 }
 progress {
   width: 100%;
