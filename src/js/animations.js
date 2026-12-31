@@ -40,6 +40,7 @@ export function animate() {
   addEventListener('scroll', update, { passive: true })
 
   if (
+    !matchMedia('(pointer: coarse), (max-width: 850px)').matches &&
     CSS.supports('animation-timeline: view()') &&
     CSS.supports('animation-range: cover 0% cover 25%')
   ) {

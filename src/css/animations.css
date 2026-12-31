@@ -34,23 +34,10 @@
     transform: translateY(14%) scale(1.08);
   }
 }
-@keyframes drift {
-  from {
-    transform: translate3d(-2%, -2%, 0);
-    opacity: 0.75;
-  }
-  to {
-    transform: translate3d(0, -13%, 0);
-    opacity: 1;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   /* Keep the page as the nearest scroll container for each view timeline. */
   .native-scroll section {
     overflow: clip;
-  }
-  #dust.drift {
-    animation: drift 12s ease-in-out infinite alternate;
   }
   .native-scroll #inicio {
     view-timeline-name: --intro;

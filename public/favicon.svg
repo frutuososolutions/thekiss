@@ -1,17 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>The Kiss — Carta selada</title>
-  <defs>
-    <linearGradient id="gold" x2="0.85" y2="1">
-      <stop stop-color="#ffe6a8"/>
-      <stop offset=".56" stop-color="#e1b568"/>
-      <stop offset="1" stop-color="#b67a34"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="#17130e"/>
-  <rect x="7" y="13" width="50" height="38" rx="5" fill="url(#gold)"/>
-  <path d="M9 49 26 33h12l17 16" fill="#f4cf84" stroke="#89551e" stroke-width="2"/>
-  <path d="M7 16q1-3 5-3h40q4 0 5 3L32 37Z" fill="#ffe6ab"/>
-  <path d="m6 17 26 21 26-21" fill="none" stroke="#17130e" stroke-width="4"/>
-  <circle cx="32" cy="36" r="10" fill="#9d2f1e" stroke="#321509" stroke-width="2"/>
-  <path d="M32 28Q33 35 39 36Q33 37 32 44Q31 37 25 36Q31 35 32 28" fill="#ffe6a8"/>
+  <title>GK | Gustav Klimt</title>
+  <rect width="64" height="64" rx="13" fill="#151511"/>
+  <g fill="#f5d18b">
+    <path d="M30 18v9h-2C25 15 14 17 14 32s8 15 12 12v-9h-5v-3h12v3h-2v11C21 52 8 48 8 32 8 18 19 12 30 18Z"/>
+    <path d="M33 16h12v2h-3v13l10-13h-4v-2h11v2h-3L46 30l11 16h2v2H47v-2h3l-8-13v13h3v2H33v-2h3V18h-3Z"/>
+    <path d="M32 4l4 4-4 4-4-4zm0 48 4 4-4 4-4-4z"/>
+  </g>
 </svg>

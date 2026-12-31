@@ -60,11 +60,6 @@ nav {
   position: fixed;
   z-index: 5;
 }
-#dust.drift {
-  width: 104%;
-  height: 118vh;
-  height: 118lvh;
-}
 header,
 footer {
   display: flex;
