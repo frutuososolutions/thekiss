@@ -1,3 +1,4 @@
+import { motion } from './motion'
 import { bindChapters, glideTo } from './navigation'
 
 const details = [
@@ -56,7 +57,7 @@ export function interact(burst) {
     fade?.cancel()
     nav.hidden = false
     nav.inert = !open
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (motion.matches) {
       nav.hidden = !open
     } else {
       fade = nav.animate({ opacity: open ? [0, 1] : [1, 0] }, { duration: 210, easing: 'ease-out' })

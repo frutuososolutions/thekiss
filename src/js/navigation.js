@@ -1,4 +1,4 @@
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+import { motion as reduced } from './motion'
 let frame = null
 
 function stop() {

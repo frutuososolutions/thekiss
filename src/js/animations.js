@@ -1,3 +1,5 @@
+import { motion } from './motion'
+
 export function animate() {
   const sun = document.querySelector('.sun')
   const rays = document.createDocumentFragment()
@@ -57,7 +59,7 @@ async function setupScrollTrigger() {
   ])
   gsap.registerPlugin(ScrollTrigger)
   ScrollTrigger.config({ ignoreMobileResize: true })
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  function start() {
     gsap.to('.scene', {
       yPercent: 14,
       scale: 1.08,
@@ -81,5 +83,12 @@ async function setupScrollTrigger() {
     const resize = new ResizeObserver(() => ScrollTrigger.refresh(true))
     resize.observe(document.querySelector('main'))
     return () => resize.disconnect()
-  })
+  }
+  let context
+  function sync() {
+    context?.revert()
+    context = motion.matches ? null : gsap.context(start)
+  }
+  motion.addEventListener('change', sync)
+  sync()
 }

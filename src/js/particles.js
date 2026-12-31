@@ -67,8 +67,7 @@ export function particles(motion) {
   addEventListener('resize', () => {
     if (!light || canvas.width !== innerWidth) reset()
   })
-  if (motion.addEventListener) motion.addEventListener('change', reset)
-  else motion.addListener(reset)
+  motion.addEventListener('change', reset)
   if (!light)
     addEventListener('pointermove', (e) => {
       x = e.clientX / innerWidth

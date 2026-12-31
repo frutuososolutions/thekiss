@@ -90,6 +90,15 @@
 #open:after {
   scale: -1;
 }
+.opening {
+  display: grid;
+  justify-items: center;
+}
+#skip-motion {
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 #open {
   display: flex;
   align-items: center;

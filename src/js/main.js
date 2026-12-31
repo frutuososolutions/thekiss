@@ -5,7 +5,8 @@ import { interact } from './interactions'
 import { quiz } from './quiz'
 import { certificate } from './certificate'
 
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
+import { motion, enableAnimations } from './motion'
+
 const burst = particles(motion)
 const get = (s) => document.querySelector(s)
 const post = get('#post')
@@ -54,7 +55,7 @@ async function showLetter() {
       )
     })
     play(get('.flap'), { transform: ['rotateX(0)', 'rotateX(175deg)'] }, 850, 320)
-    for (const el of document.querySelectorAll('.flap span,#open,.mail .starline')) {
+    for (const el of document.querySelectorAll('.flap span,.opening,.mail .starline')) {
       play(el, { opacity: [1, 0] }, 320, 360)
     }
     play(get('.insert'), { transform: ['translateY(0)', 'translateY(-56%)'] }, 1000, 950)
@@ -107,7 +108,21 @@ async function showLetter() {
   setTimeout(prepareBook, motion.matches ? 0 : 2050)
 }
 
-get('#envelope').onclick = get('#open').onclick = showLetter
+const envelope = get('#envelope')
+const skip = get('#skip-motion')
+const label = envelope.getAttribute('aria-label')
+function updateOpening() {
+  skip.hidden = !motion.matches
+  get('#open').textContent = motion.matches ? 'Abrir com animações' : 'Toque para abrir'
+  envelope.setAttribute('aria-label', motion.matches ? label + ' com animações' : label)
+}
+motion.addEventListener('change', updateOpening)
+updateOpening()
+skip.onclick = showLetter
+envelope.onclick = get('#open').onclick = () => {
+  enableAnimations()
+  showLetter()
+}
 get('#unwrap').onclick = async () => {
   if (letter.inert) return
   letter.inert = true
